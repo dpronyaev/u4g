@@ -1,0 +1,26 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:github.com)",
+      "Bash(cp /tmp/4g_script.sh /home/pdv/dev/4gmanager/uconsole-4g-cm4)",
+      "Bash(chmod +x /home/pdv/dev/4gmanager/uconsole-4g-cm4)",
+      "Bash(./uconsole-4g-cm4 status *)",
+      "Bash(./uconsole-4g-cm4 on *)",
+      "Bash(./uconsole-4g-cm4 enable *)",
+      "Bash(lsusb)",
+      "Bash(sudo modprobe *)",
+      "Bash(ls -la /dev/ttyUSB*)",
+      "Bash(dmesg)",
+      "Bash(ls -la /dev/cdc-wdm*)",
+      "Bash(ls -la /dev/ttyAMA*)",
+      "Read(//sys/class/**)",
+      "Read(//etc/modprobe.d/**)",
+      "Read(//usr/lib/firmware/**)",
+      "Bash(cat /sys/firmware/devicetree/base/axi/*)",
+      "WebFetch(domain:raw.githubusercontent.com)",
+      "Bash(chmod +x /home/pdv/dev/4gmanager/u4g.sh)",
+      "Bash(sudo cp *)",
+      "Bash(sudo chmod *)"
+    ]
+  }
+}
