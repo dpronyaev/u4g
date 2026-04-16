@@ -19,7 +19,6 @@ usage() {
     enable          Включить модем и подключить к интернету
     disable         Выключить модем и отключить интернет соединение
     status          Показать статус модема
-    gps             Получить координаты GPS
 
 Опции:
     -h, --help      Показать эту справку
@@ -28,7 +27,6 @@ usage() {
     $ sudo $0 enable              # Включить модем и подключиться к интернету
     $ sudo $0 disable             # Выключить модем
     $ $0 status                   # Показать статус
-    $ $0 gps                      # Получить GPS координаты
 EOF
 }
 
@@ -145,22 +143,6 @@ show_status() {
     fi
 }
 
-get_gps_coords() {
-    echo "Получение GPS координат..."
-
-    # Читаем координаты через ttyUSB3
-    local gps_data=$(echo -en "AT+CGPSINFO\r\n" | sudo socat - /dev/ttyUSB3,crnl 2>/dev/null)
-
-    if [ $? -eq 0 ] && [ -n "$gps_data" ]; then
-        echo ""
-        echo "GPS данные:"
-        echo "$gps_data"
-    else
-        echo "Ошибка: не удалось получить GPS координаты (проверьте /dev/ttyUSB3)"
-        return 1
-    fi
-}
-
 main() {
     local cmd=${1:-help}
 
@@ -183,14 +165,6 @@ main() {
             ;;
         status)
             show_status
-            ;;
-        gps)
-            if [ "$(id -u)" -ne 0 ]; then
-                echo "Требуется root для получения GPS координат"
-                echo "Запуск с sudo..."
-                exec sudo "$0" gps
-            fi
-            get_gps_coords
             ;;
         help|--help|-h)
             usage

@@ -1,6 +1,6 @@
 # u4g - Управление 4G модемом ClockworkPi uConsole Extension
 
-Скрипт для управления 4G модемом и GPS модулем.
+Скрипт для управления 4G модемом.
 
 ## Использование
 
@@ -11,7 +11,6 @@
 | `enable` | Включить модем, дождаться подключения, активировать интернет | Да |
 | `disable` | Выключить модем и отключить соединение | Да |
 | `status` | Показать статус модема (mmcli -L) | Нет |
-| `gps` | Получить координаты GPS через AT-команду | Да |
 
 ### Примеры
 
@@ -24,9 +23,6 @@ sudo u4g disable
 
 # Показать статус
 u4g status
-
-# Получить GPS координаты
-sudo u4g gps
 
 # Справка
 u4g --help
@@ -69,7 +65,7 @@ cd ~
 u4g status
 
 cd /var/log
-sudo u4g gps
+sudo u4g disable
 ```
 
 Проверка доступности:
@@ -97,4 +93,4 @@ sudo u4g enable
 
 - `mmcli` (ModemManager)
 - `socat`
-- Права root для команд `enable`, `disable`, `gps`
+- Права root для команд `enable`, `disable`
